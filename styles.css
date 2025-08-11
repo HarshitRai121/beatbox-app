@@ -1,0 +1,122 @@
+/* All custom styles for the app */
+body {
+    font-family: 'Inter', sans-serif;
+    background: #111827;
+}
+
+.container {
+    border: 4px solid #6366f1;
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+}
+
+/* Drum Pad Styles */
+.drum-pad {
+    transition: all 0.2s ease-in-out;
+    transform: scale(1);
+    background: #1f2937;
+    border: 2px solid #4b5563;
+}
+
+.drum-pad:active, .drum-pad.active {
+    transform: scale(0.95);
+    background: #4f46e5;
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.7);
+}
+
+/* Sequencer Cell Styles */
+.sequencer-cell {
+    transition: all 0.1s ease-in-out;
+    background-color: #374151;
+    border-radius: 4px;
+}
+
+.sequencer-cell.active-step {
+    box-shadow: inset 0 0 0 2px #a5b4fc;
+}
+
+.sequencer-cell.toggled {
+    background-color: #6366f1;
+}
+
+.sequencer-cell.toggled.active-step {
+    background-color: #818cf8;
+}
+
+/* Notification Message Box */
+.message-box {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    transform: translateY(-200%);
+    opacity: 0;
+}
+
+.message-box.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Slider Styles */
+.eq-slider, .pan-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 8px;
+    background: #4b5563;
+    border-radius: 4px;
+    outline: none;
+    opacity: 0.7;
+    transition: opacity .2s;
+}
+
+.eq-slider:hover, .pan-slider:hover {
+    opacity: 1;
+}
+
+.eq-slider::-webkit-slider-thumb, .pan-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #6366f1;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 2px solid #a5b4fc;
+}
+
+.eq-slider::-moz-range-thumb, .pan-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: #6366f1;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 2px solid #a5b4fc;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 280px;
+    height: 100vh;
+    background: #1f2937;
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 999;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.sidebar.active {
+    transform: translateX(0);
+}
+
+/* Responsive Styles for Sidebars */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 75%;
+    }
+}
